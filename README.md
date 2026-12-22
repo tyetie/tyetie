@@ -1,16 +1,15 @@
-## Hi there 👋
+# Tyler Williams — Cybersecurity & Infrastructure Engineering
 
-<!--
-**tyetie/tyetie** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Building repeatable, automated, and Zero-Trust security infrastructure on Linux. Every repository below is sanitized for public review, includes offline demo modes or templates, and is continuously gated by automated CI/CD security scanning (**pytest**, **Bandit**, **ShellCheck**, and **Trivy**).
 
-Here are some ideas to get you started:
+## Featured Security Portfolio
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+| Phase | Project | Focus | CI/CD Status |
+| :--- | :--- | :--- | :--- |
+| **1. Build Securely** | [`atlas-hardened-homelab`](https://github.com/tyetie/atlas-hardened-homelab) | Infrastructure as Code (Docker Compose), day-one Ubuntu hardening baseline, and automated misconfiguration scanning. | ![CI](https://github.com/tyetie/atlas-hardened-homelab/actions/workflows/ci.yml/badge.svg) |
+| **2. Monitor Automatically** | [`atlas-threat-enricher`](https://github.com/tyetie/atlas-threat-enricher) | Stateful Python SOC pipeline: UFW log parsing, AbuseIPDB enrichment, SQLite deduplication, benign-scanner filtering, and Discord alerting. | ![CI](https://github.com/tyetie/atlas-threat-enricher/actions/workflows/ci.yml/badge.svg) |
+| **3. Access Safely** | [`atlas-zero-trust-access`](https://github.com/tyetie/atlas-zero-trust-access) | Zero-Trust remote access blueprint (Tailscale Funnel, WireGuard, locked-down MeshCentral), STRIDE threat model, and tested Python TLS posture auditor. | ![CI](https://github.com/tyetie/atlas-zero-trust-access/actions/workflows/ci.yml/badge.svg) |
+
+## Core Stack
+- **Security & Operations:** Linux (Ubuntu) Hardening, UFW, Fail2Ban, Zero-Trust Networking (Tailscale/WireGuard), STRIDE Threat Modeling, TLS/PKI Auditing
+- **Automation & DevSecOps:** Python, Bash, Docker Compose, GitHub Actions, Pytest, Bandit, ShellCheck, Trivy
