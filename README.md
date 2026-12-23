@@ -14,3 +14,11 @@ Building repeatable, automated, and Zero-Trust security infrastructure on Linux.
 ## Core Stack
 - **Security & Operations:** Linux (Ubuntu) Hardening, UFW, Fail2Ban, Wazuh SIEM & FIM, Zero-Trust Networking (Tailscale/WireGuard), STRIDE Threat Modeling, TLS/PKI Auditing, Container Vulnerability Management
 - **Automation & DevSecOps:** Python, Bash, Docker Compose, GitHub Actions, Pytest, Bandit, ShellCheck, Trivy
+
+### Additional Security Automation & Auditing Projects
+
+| Project | Purpose | Key Controls & Stack |
+| :--- | :--- | :--- |
+| **[atlas-restic-dr](https://github.com/tyetie/atlas-restic-dr)** | Automated Encrypted Backup & Restore Harness | Restic-over-SFTP, pre-backup DB dump hooks, exclusion templates, 5% subset integrity checks, non-destructive restore testing, Discord alerts (ShellCheck, `pytest`, Trivy) |
+| **[atlas-repo-hygiene](https://github.com/tyetie/atlas-repo-hygiene)** | Config Drift & Secret-Sanitization Guard | Shift-left Python CLI, pre-commit hook & CI guard catching leaked webhooks/tokens/IPs/tailnet domains and risky Compose tags (`:latest` DBs, missing `no-new-privileges`) (`pytest`, Bandit, Trivy) |
+| **[atlas-host-auditor](https://github.com/tyetie/atlas-host-auditor)** | Read-Only Host Posture Auditor | Read-only Python collector with built-in redaction and offline `--demo` fixtures reporting SSH/UFW, Docker hardening, TLS expiry & backup freshness (`pytest`, Bandit, Trivy) |
