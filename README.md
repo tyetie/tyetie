@@ -10,6 +10,14 @@ flowchart LR
   B --> C["3. Zero-Trust Access<br/>(Tailscale / WireGuard)"]
   C --> D["4. Scan, Backup & Audit<br/>(Trivy / Restic / Host)"]
 ```
+## 90-Second Recruiter Map
+
+| If You Care About | Start Here | What to Look For |
+| :--- | :--- | :--- |
+| **Hardening & IaC** | `atlas-hardened-homelab` | Ubuntu baseline, Compose controls, Wazuh FIM exclusions, Discord alerting |
+| **Detection & Triage** | `atlas-threat-enricher` & `atlas-container-vuln-scanner` | Deduplication, allowlists, fixable CVE filtering |
+| **Zero-Trust & DR** | `atlas-zero-trust-access`, `atlas-restic-dr`, `atlas-host-auditor` | STRIDE notes, `--demo` fixtures, restore verification |
+
 ## Featured Security Portfolio
 
 | Phase | Project | Focus | CI/CD Status |
@@ -21,6 +29,21 @@ flowchart LR
 | **5. Verify Backups & DR** | [`atlas-restic-dr`](https://github.com/tyetie/atlas-restic-dr) | Encrypted Restic-over-SFTP backup & DR harness with pre-backup DB dump hooks, exclusion templates, 5% subset integrity checks, Discord alerting, and non-destructive restore testing. | [![CI](https://github.com/tyetie/atlas-restic-dr/actions/workflows/ci.yml/badge.svg)](https://github.com/tyetie/atlas-restic-dr/actions/workflows/ci.yml) |
 | **6. Shift-Left Opsec** | [`atlas-repo-hygiene`](https://github.com/tyetie/atlas-repo-hygiene) | Python CLI, pre-commit hook & CI guard catching leaked webhooks/tokens/IPs/tailnet domains and risky Compose tags (`:latest` DBs, missing `no-new-privileges`). | [![CI](https://github.com/tyetie/atlas-repo-hygiene/actions/workflows/ci.yml/badge.svg)](https://github.com/tyetie/atlas-repo-hygiene/actions/workflows/ci.yml) |
 | **7. Audit Posture** | [`atlas-host-auditor`](https://github.com/tyetie/atlas-host-auditor) | Read-only Python posture auditor with built-in redaction and offline `--demo` fixtures reporting SSH/UFW, Docker hardening, TLS expiry, and backup freshness as Markdown/JSON. | [![CI](https://github.com/tyetie/atlas-host-auditor/actions/workflows/ci.yml/badge.svg)](https://github.com/tyetie/atlas-host-auditor/actions/workflows/ci.yml) |
+
+## Trade-Offs & Restraint
+
+- **Hardware-aware scope:** Tuned for constrained hosts and edge nodes—favoring lean scripts, SQLite state, and offline `--demo` fixtures over bloated lab sprawl.
+- **Signal over volume:** Built around deduplication, allowlists, and severity routing so alerts stay actionable instead of turning into background noise.
+- **Pruned, not padded:** Retired experiments stay out of active claims; every linked repo reflects a real failure mode or repeatable control.
+
+> **Sanitization contract:** LAN IPs, tailnet hostnames, webhook tokens, and live credentials are stripped or replaced with placeholders before commit, backed by `gitleaks`, Bandit, ShellCheck, and Trivy gates.
+
+## Real Bugs I Fixed
+
+- **FIM noise vs. signal:** Excluded high-churn database/journal paths (like `mongodb_data` and SQLite WAL/SHM files) so real config drift wasn't buried.
+- **Python 3.10 f-string trap:** Caught a backslash escaping failure inside a webhook integration that broke alert delivery.
+- **CI drift:** Pinned/updated broken action tags and scoped static-analysis suppressions instead of disabling security gates.
+
 
 ## Core Stack
 - **Security & Operations:** Linux (Ubuntu) Hardening, UFW, Fail2Ban, Wazuh SIEM & FIM, Zero-Trust Networking (Tailscale/WireGuard), STRIDE Threat Modeling, TLS/PKI Auditing, Container Vulnerability Management
