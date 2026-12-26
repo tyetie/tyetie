@@ -1,7 +1,15 @@
 # Tyler Williams — Cybersecurity & Infrastructure Engineering
 
+> **Engineering note:** I treat homelabs like production with training wheels—sanitized templates, automated CI/CD gates, and documented failure modes over *"works on my box."*
+
 Building repeatable, automated, and Zero-Trust security infrastructure on Linux. Every repository below is sanitized for public review, includes offline demo modes or templates, and is continuously gated by automated CI/CD security scanning (**pytest**, **Bandit**, **ShellCheck**, and **Trivy**).
 
+```mermaid
+flowchart LR
+  A["1. Harden & IaC<br/>(Ubuntu / Compose)"] --> B["2. Detect & Enrich<br/>(Wazuh / AbuseIPDB)"]
+  B --> C["3. Zero-Trust Access<br/>(Tailscale / WireGuard)"]
+  C --> D["4. Scan, Backup & Audit<br/>(Trivy / Restic / Host)"]
+```
 ## Featured Security Portfolio
 
 | Phase | Project | Focus | CI/CD Status |
