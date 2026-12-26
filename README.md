@@ -1,4 +1,6 @@
 # Tyler Williams — Cybersecurity & Infrastructure Engineering
+> **Focus:** B.S. in Cybersecurity & Information Assurance (in progress) · Shipping sanitized Linux/Zero-Trust automation  
+> **Active Certs:** CompTIA A+, Network+, Security+, Project+ · ITIL Foundations · Linux Essentials
 
 > **Engineering note:** I treat homelabs like production with training wheels—sanitized templates, automated CI/CD gates, and documented failure modes over *"works on my box."*
 
