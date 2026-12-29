@@ -16,7 +16,7 @@ flowchart LR
 
 | If You Care About | Start Here | What to Look For |
 | :--- | :--- | :--- |
-| **Hardening & IaC** | `atlas-hardened-homelab` | Ubuntu baseline, Compose controls, Wazuh FIM exclusions, Discord alerting |
+| **Hardening & IaC** | `atlas-hardened-homelab` | Ubuntu baseline, Compose controls, Caddy wildcard HTTPS (DNS-01), Wazuh FIM exclusions, Discord alerting |
 | **Detection & Triage** | `atlas-threat-enricher` & `atlas-container-vuln-scanner` | Deduplication, allowlists, fixable CVE filtering |
 | **Zero-Trust & DR** | `atlas-zero-trust-access`, `atlas-restic-dr`, `atlas-host-auditor` | STRIDE notes, `--demo` fixtures, restore verification |
 
@@ -24,7 +24,7 @@ flowchart LR
 
 | Phase | Project | Focus | CI/CD Status |
 | :--- | :--- | :--- | :--- |
-| **1. Build Securely** | [`atlas-hardened-homelab`](https://github.com/tyetie/atlas-hardened-homelab) | Infrastructure as Code (Docker Compose), day-one Ubuntu hardening baseline, Wazuh SIEM/FIM with custom Discord alerting, and automated misconfiguration scanning. | ![CI](https://github.com/tyetie/atlas-hardened-homelab/actions/workflows/security-scan.yml/badge.svg) |
+| **1. Build Securely** | [`atlas-hardened-homelab`](https://github.com/tyetie/atlas-hardened-homelab) | Infrastructure as Code (Docker Compose), day-one Ubuntu hardening baseline, zero-port-forward wildcard HTTPS (Caddy + Cloudflare DNS-01), Wazuh SIEM/FIM with custom Discord alerting, and automated misconfiguration scanning. | ![CI](https://github.com/tyetie/atlas-hardened-homelab/actions/workflows/security-scan.yml/badge.svg) |
 | **2. Monitor Automatically** | [`atlas-threat-enricher`](https://github.com/tyetie/atlas-threat-enricher) | Stateful Python SOC pipeline: UFW log parsing, AbuseIPDB enrichment, SQLite deduplication, benign-scanner filtering, and Discord alerting. | ![CI](https://github.com/tyetie/atlas-threat-enricher/actions/workflows/ci.yml/badge.svg) |
 | **3. Access Safely** | [`atlas-zero-trust-access`](https://github.com/tyetie/atlas-zero-trust-access) | Zero-Trust remote access blueprint (Tailscale Funnel, WireGuard, locked-down MeshCentral), STRIDE threat model, and tested Python TLS posture auditor. | ![CI](https://github.com/tyetie/atlas-zero-trust-access/actions/workflows/ci.yml/badge.svg) |
 | **4. Manage Vulnerabilities** | [`atlas-container-vuln-scanner`](https://github.com/tyetie/atlas-container-vuln-scanner) | Scheduled Python container vulnerability scanner (Docker + Trivy): filters for fixable High/Critical CVEs, surfaces installed-vs-fixed upgrades, and posts prioritized Discord summaries. | ![CI](https://github.com/tyetie/atlas-container-vuln-scanner/actions/workflows/ci.yml/badge.svg) |
